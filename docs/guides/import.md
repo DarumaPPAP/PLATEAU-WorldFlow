@@ -36,6 +36,12 @@ UnityMCPの入口は`worldflow_import`、公式Unity CLIは`worldflow import`で
 
 `import.start`は完了を待たずに戻ります。`COMPLETED`（Import成功）と`captureStatus`（PNGの状態）は別々に確認してください。PNGは自動でチャットに表示されず、Project内のファイルとして参照します。
 
+## 原因だけを調べる場合
+
+1. 既存の `jobId` と対応する `planHash` で `import.status` を照会します。応答が得られない場合は状態不明です。開始要求を再送して確認しないでください。
+2. `NEEDS_RECONCILIATION` なら残存物の確認が必要です。調査結果には判明した範囲と不明点を残し、状態を確定する復旧操作と分けます。キャンセル要求中の `CANCELLING` も停止済みとは扱いません。
+3. 完了した Job で PNG が見つからない場合は、同じ Job の `import.verify` と `import.artifacts` で証跡を照合します。Job の状態、GML・Scene の検証結果、`captureStatus` を別々に確認します。PNG の不足だけを理由に CityGML を再度取り込まないでください。
+
 ## 保存失敗・中断した場合
 
 1. Unityに保存エラーが出たら内容を確認し、ダイアログを閉じます。
